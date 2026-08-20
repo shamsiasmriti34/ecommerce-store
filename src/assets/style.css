@@ -1,0 +1,129 @@
+.card-img{
+    height: 200px;
+}
+.product-card {
+    transition: .3s;
+}
+
+.product-card:hover {
+    transform: translateY(-6px);
+}
+.loading-spinner{
+    width:3rem;
+    height:3rem;
+    border-width:.25em;
+}
+.qty-btn{
+    max-width: "120";
+}
+.cart-product-img{
+    max-height: "80px";
+    object-fit: "contain"
+}
+.free-shipping{
+    font-size: "0.85rem";
+}
+.footer-text-color{
+    color:white;
+}
+/* Card Container Base */
+.product-card {
+    position: relative;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    overflow: hidden;
+}
+
+/* Card Hover Effect: Shadow + Lift */
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Image Wrapper Positioning */
+.product-img-wrapper {
+    position: relative;
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 1rem;
+    background-color: #ffffff;
+}
+
+.product-img-wrapper img {
+    max-height: 100%;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+}
+
+/* Zoom Image Slightly on Hover */
+.product-card:hover .product-img-wrapper img {
+    transform: scale(1.05);
+}
+
+/* Dark Overlay (Hidden by Default) */
+.hover-overlay {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+    backdrop-filter: blur(2px);
+}
+
+/* Reveal Overlay on Hover */
+.product-card:hover .hover-overlay {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Wishlist Button */
+.wishlist-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 10;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: none;
+    background-color: rgba(255, 255, 255, 0.9);
+    color: #6c757d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.wishlist-btn:hover,
+.wishlist-btn.active {
+    background-color: #ffffff;
+    color: #dc3545;
+}
+
+/* Title Styling */
+.product-title {
+    font-size: 1rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    min-height: 2.5rem;
+}
+
+/* Cart Button Transition */
+.cart-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    padding: 0.5rem;
+}
