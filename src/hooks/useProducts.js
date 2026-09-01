@@ -1,24 +1,24 @@
 import { useEffect, useState } from "react";
-import { getProducts } from "../services/productService";
+import { getProducts, getProductsByCategory } from "../services/productService";
 
-
-export default function useProducts() {
+export default function useProducts(category = null) {
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
     const [products, setProducts] = useState([]);
 
     useEffect(() => {
-        let isCurrent = true; // 1. Create a flag
+        let isCurrent = true; 
 
-        async function fetchProducts() {
+        async function fetchProductsData() {
             setLoading(true);
             setError("");
             try {
-                const data = await getProducts();
+                const data = category 
+                    ? await getProductsByCategory(category) 
+                    : await getProducts();
                 
-                // 2. Only update state if this component instance is still active
                 if (isCurrent) {
-                    setProducts(data.products);
+                    setProducts(data.products || []);
                 }
             } catch (err) {
                 if (isCurrent) {
@@ -31,13 +31,12 @@ export default function useProducts() {
             }
         }
         
-        fetchProducts();
+        fetchProductsData();
 
-        // 3. Clean up and flip the flag when the component unmounts
         return () => {
             isCurrent = false;
         };
-    }, []);
+    }, [category]);
 
     return { products, loading, error };
 }

@@ -21,6 +21,20 @@ export async function getProductById(id) {
 
 export async function searchProducts(query) {}
 
-export async function getCategories() {}
+export async function getCategories() {
+    const res=await fetch(`${BASE_URL}/category-list`);
+    if(!res.ok){
+        const errorData=await res.json();
+        throw new Error(errorData.message || errorData.error || "Failed to fetch Category.")
+    }
+    return await res.json();
+}
 
-export async function getProductsByCategory(category) {}
+export async function getProductsByCategory(category) {
+    const res=await fetch(`${BASE_URL}/category/${category}`);
+     if(!res.ok){
+        const errorData=await res.json();
+        throw new Error(errorData.message || errorData.error || "products not found.")
+    }
+    return await res.json();
+}

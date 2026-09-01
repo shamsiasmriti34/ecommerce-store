@@ -9,6 +9,7 @@ import Layout from "../components/layout/Layout";
 
 import Home from "../pages/Home";
 import Products from "../pages/Products";
+import Categories from "../pages/Categories";
 import ProductDetails from "../pages/ProductDetails";
 import Cart from "../pages/Cart";
 import WishList from "../pages/WishList";
@@ -27,7 +28,11 @@ export default function AppRoutes() {
 
                             <Route path="/" element={<Home />} />
 
+                            <Route path="/categories" element={<Categories />} />
+
                             <Route path="/products" element={<Products />} />
+
+                            <Route path="/products/category/:category" element={<Products />} />
 
                             <Route path="/products/:id" element={<ProductDetails />} />
 

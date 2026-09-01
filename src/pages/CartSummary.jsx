@@ -32,7 +32,7 @@ export default function CartSummary() {
                         <span className="h4 font-weight-bold text-primary">${total.toFixed(2)}</span>
                     </div>
 
-                    <Link to="/checkout" className="btn btn-primary btn-lg w-100 shadow-sm" disabled>
+                    <Link to="/checkout" className="btn btn-primary btn-lg w-100 shadow-sm">
                         Proceed to Checkout
                     </Link>
                     <button

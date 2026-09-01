@@ -4,7 +4,7 @@ import CartSummary from "./CartSummary.jsx";
 import CartItem from "./CartItem.jsx";
 
 export default function Cart() {
-    const { cartItems,subtotal } = useCart();
+    const { cartItems} = useCart();
 
 
     // Empty Cart UI
@@ -34,7 +34,7 @@ export default function Cart() {
                 <CartItem />
 
                 {/* Right Column: Cart Summary Card */}
-                <CartSummary subtotal={subtotal} />
+                <CartSummary />
             </div>
         </div>
     );

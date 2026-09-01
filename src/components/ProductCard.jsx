@@ -21,12 +21,13 @@ export default function ProductCard({ product }) {
     return (
         <div className="col-sm-6 col-md-4 col-lg-3">
             <div className="card h-100 shadow-sm product-card">
-                
+
                 {/* Floating Wishlist Button */}
                 <button
                     className={`wishlist-btn ${inWishlist ? "active" : ""}`}
                     onClick={handleWishlistClick}
                     title={inWishlist ? "Remove from wishlist" : "Add to wishlist"}
+                    aria-label={inWishlist ? "Remove from wishlist" : "Add to wishlist"}
                 >
                     <FaHeart />
                 </button>
@@ -38,11 +39,11 @@ export default function ProductCard({ product }) {
                         className="card-img-top img-fluid card-img"
                         alt={product.title}
                     />
-                    
+
                     {/* Dark Overlay & Details Button revealed on hover */}
                     <div className="hover-overlay">
-                        <Link 
-                            to={`/products/${product.id}`} 
+                        <Link
+                            to={`/products/${product.id}`}
                             className="btn btn-light btn-sm fw-semibold shadow-sm px-3"
                         >
                             Details
@@ -57,29 +58,25 @@ export default function ProductCard({ product }) {
                             {product.title}
                         </h5>
                         <h4 className="fw-bold text-primary product-price mb-3">
-                            ${product.price}
+                            ${product.price.toFixed(2)}
                         </h4>
                     </div>
-
                     {/* Bottom Action: Cart Button Only */}
                     <div className="mt-auto">
-                        <button
-                            className={`btn w-100 cart-btn ${inCart ? "btn-success" : "btn-primary"}`}
-                            onClick={() => addToCart(product)}
-                        >
-                            {inCart ? (
-                                <>
-                                    <FaCheck className="me-1" /> Added
-                                </>
-                            ) : (
-                                <>
-                                    <FaShoppingCart className="me-1" /> Add to Cart
-                                </>
-                            )}
-                        </button>
+                        {inCart ? (
+                            <button className="btn w-100 cart-btn btn-success" disabled>
+                                <FaCheck className="me-1" /> Added
+                            </button>
+                        ) : (
+                            <button
+                                className="btn w-100 cart-btn btn-primary"
+                                onClick={() => addToCart(product)}
+                            >
+                                <FaShoppingCart className="me-1" /> Add to Cart
+                            </button>
+                        )}
                     </div>
                 </div>
-
             </div>
         </div>
     );
