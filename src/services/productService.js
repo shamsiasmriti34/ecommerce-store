@@ -2,7 +2,7 @@
 const BASE_URL = "https://dummyjson.com/products";
 
 export async function getProducts() {
-    const res = await fetch(BASE_URL);
+    const res = await fetch(`${BASE_URL}?limit=0`); 
      if (!res.ok) {
         const errorData = await res.json(); 
         throw new Error("Failed to fetch products.");
